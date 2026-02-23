@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>SecureVault</title>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <img src="../icons/icon32.png" alt="SecureVault" class="header-icon">
+      <h1>SecureVault</h1>
+    </div>
+    <button id="addBtn" class="icon-btn" title="Add credential">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="searchBar" class="search-bar hidden">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search vault...">
+  </div>
+
+  <main id="content">
+    <!-- Welcome View -->
+    <div id="welcomeView" class="view">
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <rect x="16" y="28" width="32" height="24" rx="3" stroke="#4361ee" stroke-width="2.5"/>
+          <path d="M24 28V20a8 8 0 1 1 16 0v8" stroke="#4361ee" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="40" r="3" fill="#4361ee"/>
+          <path d="M32 43v3" stroke="#4361ee" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h2>Welcome to SecureVault</h2>
+        <p>Your passwords are encrypted and stored locally on this device.</p>
+        <button id="welcomeAddBtn" class="btn-primary">Add Your First Password</button>
+      </div>
+    </div>
+
+    <!-- Credential List View -->
+    <div id="listView" class="view hidden">
+      <div id="credentialList" class="credential-list"></div>
+    </div>
+
+    <!-- Add/Edit Form View -->
+    <div id="formView" class="view hidden">
+      <div class="form-header">
+        <button id="formBackBtn" class="icon-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 id="formTitle">Add Credential</h2>
+      </div>
+      <form id="credentialForm">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label for="siteInput">Site Name</label>
+          <input type="text" id="siteInput" placeholder="e.g. Google" required>
+        </div>
+        <div class="form-group">
+          <label for="urlInput">Site URL</label>
+          <input type="url" id="urlInput" placeholder="https://accounts.google.com">
+        </div>
+        <div class="form-group">
+          <label for="labelInput">Label <span class="optional">(optional)</span></label>
+          <input type="text" id="labelInput" placeholder="e.g. Work account">
+        </div>
+        <div class="form-group">
+          <label for="usernameInput">Username / Email</label>
+          <input type="text" id="usernameInput" placeholder="user@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <div class="password-field">
+            <input type="password" id="passwordInput" required>
+            <button type="button" id="toggleFormPassword" class="icon-btn-sm" title="Show password">
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M1.5 9s3-5.5 7.5-5.5S16.5 9 16.5 9s-3 5.5-7.5 5.5S1.5 9 1.5 9z" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="notesInput">Notes <span class="optional">(optional)</span></label>
+          <textarea id="notesInput" rows="3" placeholder="Security questions, recovery codes..."></textarea>
+        </div>
+        <button type="submit" id="saveBtn" class="btn-primary full-width">Save</button>
+      </form>
+    </div>
+
+    <!-- Detail View -->
+    <div id="detailView" class="view hidden">
+      <div class="form-header">
+        <button id="detailBackBtn" class="icon-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h2 id="detailSite">Site</h2>
+        <div class="detail-actions">
+          <button id="editBtn" class="icon-btn" title="Edit">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M13.5 2.5l2 2-9 9H4.5v-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M11.5 4.5l2 2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button id="deleteBtn" class="icon-btn danger" title="Delete">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M3 5h12M7 5V3h4v2M5 5v10a1 1 0 001 1h6a1 1 0 001-1V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="detailContent" class="detail-content"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.sv-autofill-icon {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-autofill-icon:hover {
+  opacity: 1;
+}
